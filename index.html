@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OGSM Framework — Hướng dẫn chuẩn</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1814;
+    --ink2: #4a4740;
+    --ink3: #8a8680;
+    --paper: #faf8f4;
+    --surface: #f2efe9;
+    --border: #e0ddd6;
+    --accent: #c8440a;
+    --accent2: #2a6e4e;
+    --accent3: #1d4e8a;
+    --accent4: #7a3d8a;
+    --gold: #b8840a;
+    --step-purple: #534AB7;
+    --step-teal: #0F6E56;
+    --step-coral: #993C1D;
+    --step-amber: #854F0B;
+    --step-green: #3B6D11;
+    --step-gray: #444441;
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 360px; height: 360px;
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -120px; left: -60px;
+    width: 280px; height: 280px;
+    border: 1px solid rgba(255,255,255,.04);
+    border-radius: 50%;
+  }
+  .hero-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.45);
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 28px; height: 1px;
+    background: rgba(255,255,255,.3);
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 6vw, 58px);
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    margin-bottom: 20px;
+  }
+  .hero h1 em { font-style: italic; color: rgba(255,255,255,.55); }
+  .hero-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,.6);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    font-size: 11px; font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,.15);
+    color: rgba(255,255,255,.65);
+  }
+
+  /* ── CONTAINER ── */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 24px;
+    padding-top: 52px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* ── STEPS NAV ── */
+  .steps-nav {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+    margin-bottom: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    padding: 6px 6px 0;
+  }
+  .step-tab {
+    padding: 10px 6px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 8px 8px 0 0;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink3);
+    transition: all .2s;
+    border: none; background: transparent;
+    line-height: 1.3;
+  }
+  .step-tab:hover { color: var(--ink2); background: rgba(0,0,0,.04); }
+  .step-tab.active { background: var(--paper); color: var(--ink); border-top: 2px solid var(--accent); }
+  .step-tab .tab-num {
+    display: block; font-size: 18px; font-weight: 300;
+    font-family: 'DM Serif Display', serif;
+    margin-bottom: 2px; line-height: 1;
+  }
+
+  /* ── STEP PANEL ── */
+  .steps-body {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    padding: 32px 36px;
+    min-height: 380px;
+  }
+  .step-panel { display: none; }
+  .step-panel.active { display: block; animation: fadeIn .25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .panel-header { margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; gap: 16px; }
+  .panel-badge {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 4px;
+    white-space: nowrap; margin-top: 3px; flex-shrink: 0;
+  }
+  .panel-header-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; font-weight: 400; margin-bottom: 4px;
+  }
+  .panel-header-text p { font-size: 13px; color: var(--ink3); }
+
+  .rules { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+  .rule { display: flex; gap: 14px; align-items: flex-start; }
+  .rule-n {
+    width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; flex-shrink: 0; margin-top: 1px;
+  }
+  .rule-text { font-size: 13.5px; line-height: 1.6; color: var(--ink2); }
+  .rule-text strong { font-weight: 600; color: var(--ink); }
+
+  .examples { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ex-card {
+    padding: 14px 16px; border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+  .ex-card.bad { border-color: #f7c1c1; background: #fdf5f5; }
+  .ex-card.good { border-color: #c0dd97; background: #f6faf0; }
+  .ex-card-label {
+    font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .ex-card.bad .ex-card-label { color: #a32d2d; }
+  .ex-card.good .ex-card-label { color: #3b6d11; }
+  .ex-card p { font-size: 12.5px; line-height: 1.55; color: var(--ink2); margin-bottom: 5px; }
+  .ex-card p:last-child { margin-bottom: 0; }
+  .ex-card.bad p { color: #7a2020; }
+  .ex-card.good p { color: #2a5010; }
+
+  .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .check-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+  .check-card strong { display: block; font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .check-card span { font-size: 12px; color: var(--ink3); line-height: 1.4; }
+
+  .schedule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sched-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px 14px;
+  }
+  .sched-card strong { display: block; font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+  .sched-card span { font-size: 12px; color: var(--ink3); line-height: 1.4; }
+
+  .step-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .step-nav-btn {
+    font-size: 12px; font-weight: 500;
+    padding: 8px 18px; border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent; color: var(--ink2); cursor: pointer;
+    transition: all .15s;
+  }
+  .step-nav-btn:hover { background: var(--surface); border-color: var(--ink3); }
+  .step-nav-btn:disabled { opacity: .3; cursor: default; }
+  .step-nav-btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .step-nav-btn.primary:hover { background: var(--ink2); }
+  .progress-dots { display: flex; gap: 6px; }
+  .dot-ind { width: 6px; height: 6px; border-radius: 50%; background: var(--border); transition: all .2s; cursor: pointer; }
+  .dot-ind.active { background: var(--accent); width: 18px; border-radius: 3px; }
+
+  /* ── OGSM TABLE ── */
+  .ogsm-section { padding-bottom: 60px; }
+  .ogsm-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .ogsm-card-header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 20px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .ogsm-card-header h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px; font-weight: 400;
+  }
+  .ogsm-card-header span { font-size: 11px; color: rgba(255,255,255,.45); font-weight: 500; letter-spacing: .06em; }
+
+  .ogsm-row { border-bottom: 1px solid var(--border); display: grid; }
+  .ogsm-row:last-child { border-bottom: none; }
+  .ogsm-row.o-row { grid-template-columns: 110px 1fr; }
+  .ogsm-row.g-row { grid-template-columns: 110px 1fr 160px 200px; }
+  .ogsm-row.g-head { grid-template-columns: 110px 1fr 160px 200px; background: var(--surface); }
+  .ogsm-row.sm-head { grid-template-columns: 110px 1fr 240px; background: var(--surface); }
+  .ogsm-row.sm-row { grid-template-columns: 110px 1fr 240px; }
+
+  .ogsm-cell {
+    padding: 16px 20px;
+    border-right: 1px solid var(--border);
+    font-size: 13px; line-height: 1.55;
+  }
+  .ogsm-cell:last-child { border-right: none; }
+  .ogsm-cell.label-cell {
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  }
+  .layer-letter {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px; line-height: 1; font-weight: 400;
+    margin-bottom: 2px;
+  }
+  .layer-name { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
+  .layer-q { font-size: 10px; color: var(--ink3); margin-top: 2px; line-height: 1.3; }
+  .cell-head-text { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
+  .ogsm-cell.objective-text { font-family: 'DM Serif Display', serif; font-size: 16px; line-height: 1.4; color: var(--ink); font-style: italic; display: flex; align-items: center; }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 500;
+    padding: 3px 8px; border-radius: 4px; white-space: nowrap;
+  }
+  .tag-teal { background: #E1F5EE; color: #0F6E56; }
+  .tag-amber { background: #FAEEDA; color: #633806; }
+  .tag-coral { background: #FAECE7; color: #712B13; }
+
+  .progress-bar { height: 5px; background: var(--border); border-radius: 3px; margin-top: 6px; }
+  .progress-fill { height: 5px; border-radius: 3px; }
+
+  .strategy-text { font-size: 13px; color: var(--ink2); line-height: 1.55; }
+  .measure-items { display: flex; flex-direction: column; gap: 5px; }
+  .measure-item { font-size: 12px; color: var(--ink3); line-height: 1.4; padding-left: 10px; border-left: 2px solid var(--border); }
+  .measure-item strong { display: block; font-weight: 600; color: var(--ink2); font-size: 11px; }
+
+  .status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .status-green { background: #1D9E75; }
+  .status-amber { background: #BA7517; }
+  .status-red { background: #E24B4A; }
+
+  .ogsm-footer {
+    background: var(--surface); padding: 14px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border);
+  }
+  .ogsm-footer span { font-size: 11px; color: var(--ink3); }
+  .ogsm-footer strong { color: var(--ink2); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    .hero { padding: 40px 20px 36px; }
+    .steps-nav { grid-template-columns: repeat(3, 1fr); }
+    .steps-body { padding: 22px 20px; }
+    .examples { grid-template-columns: 1fr; }
+    .check-grid { grid-template-columns: 1fr; }
+    .schedule-grid { grid-template-columns: 1fr; }
+    .ogsm-row.g-row, .ogsm-row.g-head { grid-template-columns: 90px 1fr; }
+    .ogsm-row.g-row .ogsm-cell:nth-child(3),
+    .ogsm-row.g-row .ogsm-cell:nth-child(4),
+    .ogsm-row.g-head .ogsm-cell:nth-child(3),
+    .ogsm-row.g-head .ogsm-cell:nth-child(4) { display: none; }
+    .ogsm-row.sm-row, .ogsm-row.sm-head { grid-template-columns: 90px 1fr; }
+    .ogsm-row.sm-row .ogsm-cell:nth-child(3),
+    .ogsm-row.sm-head .ogsm-cell:nth-child(3) { display: none; }
+    .ogsm-row.o-row { grid-template-columns: 90px 1fr; }
+    .panel-header { flex-direction: column; gap: 8px; }
+  }
+
+  @media print {
+    .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .steps-nav, .steps-body, .step-footer { display: none; }
+    .ogsm-section { padding-top: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Framework lập kế hoạch chiến lược</div>
+    <h1>OGSM<br><em>Từ định hướng<br>đến hành động</em></h1>
+    <p class="hero-desc">Quy trình 6 bước xây OGSM chuẩn — được P&G, Coca-Cola, Mars áp dụng để align chiến lược từ C-suite xuống từng team trên toàn cầu.</p>
+    <div class="hero-pills">
+      <span class="pill">Procter &amp; Gamble</span>
+      <span class="pill">Coca-Cola</span>
+      <span class="pill">Mars</span>
+      <span class="pill">Honda · Toyota</span>
+      <span class="pill">Fortune 500</span>
+    </div>
+  </div>
+</div>
+
+<!-- STEPS SECTION -->
+<div class="container">
+  <div class="section-label">6 bước thực hiện OGSM</div>
+
+  <!-- Tabs -->
+  <div class="steps-nav" id="stepsNav">
+    <button class="step-tab active" onclick="goStep(0)"><span class="tab-num">1</span>Chuẩn bị</button>
+    <button class="step-tab" onclick="goStep(1)"><span class="tab-num">2</span>Objective</button>
+    <button class="step-tab" onclick="goStep(2)"><span class="tab-num">3</span>Goals</button>
+    <button class="step-tab" onclick="goStep(3)"><span class="tab-num">4</span>Strategies</button>
+    <button class="step-tab" onclick="goStep(4)"><span class="tab-num">5</span>Measures</button>
+    <button class="step-tab" onclick="goStep(5)"><span class="tab-num">6</span>Review</button>
+  </div>
+
+  <!-- Body -->
+  <div class="steps-body">
+
+    <!-- Step 0 -->
+    <div class="step-panel active" id="sp0">
+      <div class="panel-header">
+        <span class="panel-badge" style="background:#f1efe8;color:#444441;">Bước 1</span>
+        <div class="panel-header-text">
+          <h2>Chuẩn bị trước khi viết</h2>
+          <p>Không có bước này, OGSM sẽ chỉ là bài tập điền chữ đẹp rồi cất ngăn kéo</p>
+        </div>
+      </div>
+      <div class="rules">
+        <div class="rule">
+          <span class="rule-n" style="background:#f1efe8;color:#444441;">1</span>
+          <div class="rule-text"><strong>Xác định phạm vi rõ ràng:</strong> OGSM này cho cấp nào — toàn công ty, một phòng ban, hay một dự án? Mỗi cấp có một OGSM riêng, cascade từ trên xuống.</div>
+        </div>
+        <div class="rule">
+          <span class="rule-n" style="background:#f1efe8;color:#444441;">2</span>
+          <div class="rule-text"><strong>Thu thập số liệu thực tế:</strong> Doanh số hiện tại, thị phần, điểm yếu nội bộ, cơ hội thị trường. Không có data → mọi thứ sẽ là cảm tính và không khả thi.</div>
+        </div>
+        <div class="rule">
+          <span class="rule-n" style="background:#f1efe8;color:#444441;">3</span>
+          <div class="rule-text"><strong>Đúng người trong phòng:</strong> Sếp + trưởng các bộ phận liên quan cùng ngồi một buổi. OGSM không phải việc một người viết rồi gửi xuống ký tên.</div>
+        </div>
+        <div class="rule">
+          <span class="rule-n" style="background:#f1efe8;color:#444441;">4</span>
+          <div class="rule-text"><strong>Dành đủ thời gian:</strong> Buổi đầu thường mất 3–4 tiếng để ra bản nháp tốt. Đừng kỳ vọng xong trong 1 tiếng — kế hoạch vội là kế hoạch tệ.</div>
+        </div>
+      </div>
+      <div class="check-grid">
+        <div class="check-card"><strong>Khung thời gian?</strong><span>OGSM này cho 1 năm, 2 năm hay 3 năm?</span></div>
+        <div class="check-card"><strong>Ai là khách hàng?</strong><span>Segment nào, nhu cầu cốt lõi là gì?</span></div>
+        <div class="check-card"><strong>Điểm mạnh thực sự?</strong><span>Cái gì bạn làm tốt hơn đối thủ?</span></div>
+        <div class="check-card"><strong>Giới hạn nguồn lực?</strong><span>Ngân sách, nhân sự, thời gian thực tế?</span></div>
+      </div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="step-panel" id="sp1">
+      <div class="panel-header">
+        <span class="panel-badge" style="background:#EEEDFE;color:#3C3489;">Bước 2</span>
+        <div class="panel-header-text">
+          <h2>Viết Objective — 1 câu duy nhất</h2>
+          <p>Chúng ta muốn trở thành / đạt được điều gì trong dài hạn?</p>
+        </div>
+      </div>
+      <div class="rules">
+        <div class="rule">
+          <span class="rule-n" style="background:#EEEDFE;color:#3C3489;">1</span>
+          <div class="rule-text"><strong>Định tính — không có số:</strong> Objective là định hướng cảm hứng. Số liệu cụ thể thuộc về Goals ở bước sau.</div>
+        </div>
+        <div class="rule">
+          <span class="rule-n" style="background:#EEEDFE;color:#3C3489;">2</span>
+          <div class="rule-text"><strong>Ngắn, đọc 10 giây nhớ được:</strong> Nhân viên cấp thấp nhất trong công ty đọc vào phải hiểu ngay chúng ta đang đi về đâu.</div>
+        </div>
+        <div class="rule">
+          <span class="rule-n" style="background:#EEEDFE;color:#3C3489;">3</span>
+          <div class="rule-text"><strong>Tham vọng nhưng không ảo:</strong> Đủ căng để kéo tổ chức ra khỏi vùng an toàn — nhưng phải có cơ sở thực tế để đạt được.</div>
+        </div>
+        <div class="rule">
+          <span class="rule-n" style="background:#EEEDFE;color:#3C3489;">4</span>
+          <div class="rule-text"><strong>Chỉ 1 Objective:</strong> Nhiều hơn 1 là đang cố làm quá nhiều thứ — dấu hiệu chưa chọn được ưu tiên thực sự.</div>
+        </div>
+      </div>
+      <div class="examples">
+        <div class="ex-card bad">
+          <div class="ex-card-label">Sai — cần sửa</div>
+          <p>"Tăng doanh thu và mở rộng thị trường" → đây là Goals, không phải Objective</p>
+          <p>"Cải thiện mọi mặt hoạt động" → quá mơ hồ, không thể hiện lựa chọn gì</p>
+        </div>
+        <div class="ex-card good">
+          <div class="ex-card-label">Đúng — theo chuẩn P&G</div>
+          <p>"Trở thành nhà phân phối FMCG tin cậy nhất của chuỗi bán lẻ hiện đại tại TP.HCM vào 2026."</p>
+          <p>"Xây đội ngũ bán hàng tư vấn giải pháp — dẫn đầu ngành về tỉ lệ giữ khách."</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-panel" id="sp2">
+      <div class="panel-header">
+        <span class="panel-badge" style="background:#E1F5EE;color:#085041;">Bước 3</span>
+        <div class="panel-header-text">
+          <h2>Đặt Goals — gắn số vào mục tiêu</h2>
+          <p>Thành công trông như thế nào — bằng những con số cụ thể?</p>
+        </div>
+      </div>
+      <div class="rules">
+        <div class="rule">
+          <span class="rule-n" style="background:#E1F5EE;color:#085041;">1</span>
+          <div class="rule-text"><strong>3 đến 5 goals, không hơn:</strong> Nhiều hơn là đang đo tất cả, tức là không ưu tiên gì cả. Focus là lợi thế lớn nhất của OGSM.</div>
+        </div>
+        <div class="rule">
+          <span class="rule-n" style="background:#E1F5EE;color:#085041;">2</span>
+          <div class="rule-text"><strong>Mỗi goal phải có số + deadline:</strong> "Tăng doanh số" không phải Goal. "Tăng doanh số 35% so với 2024, đạt vào Q4/2025" mới là Goal thực sự.</div>
+        </div>
+        <div class="rule">
+          <span class="rule-n" style="background:#E1F5EE;color:#085041;">3</span>
+          <div class="rule-text"><strong>Goals phải chứng minh Objective đã đạt:</strong> Nếu đạt đủ tất cả Goals → Objective phải tự nhiên hoàn thành. Nếu không, Goals đang sai.</div>
+        </div>
+        <div class="rule">
+          <span class="rule-n" style="background:#E1F5EE;color:#085041;">4</span>
+          <div class="rule-text"><strong>Cân bằng tài chính và phi tài chính:</strong> Doanh số + retention rate + NPS. Chỉ đo tiền sẽ bỏ qua nền tảng bền vững dài hạn.</div>
+        </div>
+      </div>
+      <div class="examples">
+        <div class="ex-card bad">
+          <div class="ex-card-label">Sai — thiếu số và deadline</div>
+          <p>"Tăng doanh số" → không biết bao nhiêu, đến khi nào</p>
+          <p>"Cải thiện trải nghiệm khách hàng" → không đo được</p>
+        </div>
+        <div class="ex-card good">
+          <div class="ex-card-label">Đúng — SMART Goals</div>
+          <p>G1 · Doanh số ký mới: +40% vs 2024, đạt tháng 11/2025</p>
+          <p>G2 · Retention rate: ≥ 85% sau 12 tháng</p>
+          <p>G3 · NPS: ≥ 50 điểm vào Q3/2025</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-panel" id="sp3">
+      <div class="panel-header">
+        <span class="panel-badge" style="background:#FAECE7;color:#712B13;">Bước 4</span>
+        <div class="panel-header-text">
+          <h2>Chọn Strategies — phần khó nhất</h2>
+          <p>Chúng ta sẽ làm gì — và quan trọng hơn, KHÔNG làm gì?</p>
+        </div>
+      </div>
+      <div class="rules">
+        <div class="rule">
+          <span class="rule-n" style="background:#FAECE7;color:#712B13;">1</span>
+          <div class="rule-text"><strong>Strategy là lựa chọn, không phải danh sách việc:</strong> "Gọi 50 khách/tuần" là action. "Tập trung vào phân khúc SME thay vì mass market" mới là Strategy.</div>
+        </div>
+        <div class="rule">
+          <span class="rule-n" style="background:#FAECE7;color:#712B13;">2</span>
+          <div class="rule-text"><strong>3–5 chiến lược, ưu tiên bằng cách loại bỏ:</strong> Liệt kê 10 ý → hỏi "cái nào tạo impact lớn nhất với nguồn lực hiện có?" → chỉ giữ 3–5 cái đó.</div>
+        </div>
+        <div class="rule">
+          <span class="rule-n" style="background:#FAECE7;color:#712B13;">3</span>
+          <div class="rule-text"><strong>Mỗi Strategy phải link đến ít nhất 1 Goal:</strong> Nếu một Strategy không liên quan đến bất kỳ Goal nào → cắt bỏ không thương tiếc.</div>
+        </div>
+        <div class="rule">
+          <span class="rule-n" style="background:#FAECE7;color:#712B13;">4</span>
+          <div class="rule-text"><strong>Strategy phải thể hiện sự khác biệt:</strong> Nếu đối thủ cũng đang làm y chang → đó là hygiene, không phải strategy cạnh tranh.</div>
+        </div>
+      </div>
+      <div class="examples">
+        <div class="ex-card bad">
+          <div class="ex-card-label">Sai — đây là Action Plan</div>
+          <p>"Tổ chức 2 event khách hàng mỗi quý"</p>
+          <p>"Gửi email chăm sóc hàng tuần"</p>
+          <p>"Tăng ngân sách quảng cáo Facebook"</p>
+        </div>
+        <div class="ex-card good">
+          <div class="ex-card-label">Đúng — Strategy thực sự</div>
+          <p>S1 · Chuyển từ bán sản phẩm sang bán giải pháp trọn gói theo ngành</p>
+          <p>S2 · Tập trung 80% nguồn lực vào top 20% khách hàng có LTV cao nhất</p>
+          <p>S3 · Xây chương trình onboarding 90 ngày để giảm churn năm đầu</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-panel" id="sp4">
+      <div class="panel-header">
+        <span class="panel-badge" style="background:#FAEEDA;color:#633806;">Bước 5</span>
+        <div class="panel-header-text">
+          <h2>Xây Measures — đo đúng thứ quan trọng</h2>
+          <p>Làm sao biết mỗi Strategy đang đi đúng hướng trước khi quá muộn?</p>
+        </div>
+      </div>
+      <div class="rules">
+        <div class="rule">
+          <span class="rule-n" style="background:#FAEEDA;color:#633806;">1</span>
+          <div class="rule-text"><strong>Mỗi Strategy có Measure riêng:</strong> Không phải đo chung cả kế hoạch. S1 đo bằng X, S2 đo bằng Y — rõ ràng ai chịu trách nhiệm cái gì.</div>
+        </div>
+        <div class="rule">
+          <span class="rule-n" style="background:#FAEEDA;color:#633806;">2</span>
+          <div class="rule-text"><strong>Đo cả process lẫn outcome:</strong> "Doanh số tháng" chỉ là kết quả — đến cuối tháng mới biết. Phải đo thêm "số demo/tuần" để can thiệp sớm khi lệch hướng.</div>
+        </div>
+        <div class="rule">
+          <span class="rule-n" style="background:#FAEEDA;color:#633806;">3</span>
+          <div class="rule-text"><strong>Có ngưỡng xanh/vàng/đỏ:</strong> Không chỉ có số mục tiêu — phải có ngưỡng cảnh báo: xanh ≥ 85%, vàng 70–84%, đỏ dưới 70%.</div>
+        </div>
+        <div class="rule">
+          <span class="rule-n" style="background:#FAEEDA;color:#633806;">4</span>
+          <div class="rule-text"><strong>Có tên người chịu trách nhiệm:</strong> Nếu không có tên người cụ thể bên cạnh con số → không ai thực sự sở hữu nó.</div>
+        </div>
+      </div>
+      <div class="examples">
+        <div class="ex-card bad">
+          <div class="ex-card-label">Sai — đo sai thứ</div>
+          <p>"Doanh số tháng" — chỉ biết kết quả khi đã muộn</p>
+          <p>"Số lượng hoạt động" — đo effort, không đo impact</p>
+        </div>
+        <div class="ex-card good">
+          <div class="ex-card-label">Đúng — đo process + outcome</div>
+          <p>S1: ACV/deal (+25%), tỉ lệ chốt từ demo (≥30%)</p>
+          <p>S2: Revenue từ top 20% khách (≥60% tổng doanh số)</p>
+          <p>S3: Tỉ lệ tái ký sau 90 ngày (≥80%)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step-panel" id="sp5">
+      <div class="panel-header">
+        <span class="panel-badge" style="background:#EAF3DE;color:#3B6D11;">Bước 6</span>
+        <div class="panel-header-text">
+          <h2>Review &amp; Cascade — OGSM sống hay chết ở đây</h2>
+          <p>Làm sao giữ OGSM không trở thành tài liệu bụi sau tháng đầu tiên?</p>
+        </div>
+      </div>
+      <div class="rules">
+        <div class="rule">
+          <span class="rule-n" style="background:#EAF3DE;color:#3B6D11;">1</span>
+          <div class="rule-text"><strong>Review hàng tháng — 30 phút là đủ:</strong> Mở OGSM, tô màu từng Measure (xanh/vàng/đỏ), họp ngắn chỉ về những cái đang đỏ.</div>
+        </div>
+        <div class="rule">
+          <span class="rule-n" style="background:#EAF3DE;color:#3B6D11;">2</span>
+          <div class="rule-text"><strong>Cascade xuống từng team:</strong> OGSM công ty → mỗi phòng viết OGSM riêng align → mỗi cá nhân biết mình đang đóng góp vào Strategy nào.</div>
+        </div>
+        <div class="rule">
+          <span class="rule-n" style="background:#EAF3DE;color:#3B6D11;">3</span>
+          <div class="rule-text"><strong>Được điều chỉnh Strategy giữa chừng:</strong> Nếu một Strategy rõ ràng không work sau 2–3 tháng → đổi. Measures và Goals thường giữ nguyên cả năm.</div>
+        </div>
+        <div class="rule">
+          <span class="rule-n" style="background:#EAF3DE;color:#3B6D11;">4</span>
+          <div class="rule-text"><strong>OGSM phải nhìn thấy được mỗi ngày:</strong> In ra dán tường phòng họp, để trên bàn mỗi buổi standup. Không nhìn thấy = không dùng = lãng phí.</div>
+        </div>
+      </div>
+      <div class="schedule-grid">
+        <div class="sched-card"><strong>Tháng 1 · Viết OGSM</strong><span>Workshop 3–4 tiếng, đủ data, đúng người, ra bản chính thức</span></div>
+        <div class="sched-card"><strong>Hàng tháng · Review nhanh</strong><span>30 phút, tô màu Measures, focus vào phần đỏ</span></div>
+        <div class="sched-card"><strong>Hàng quý · Đánh giá sâu</strong><span>Goals có đúng track? Strategy nào cần điều chỉnh?</span></div>
+        <div class="sched-card"><strong>Tháng 11 · Lên kế hoạch năm sau</strong><span>Dùng kết quả năm nay làm baseline cho OGSM mới</span></div>
+      </div>
+    </div>
+
+    <!-- Footer nav -->
+    <div class="step-footer">
+      <button class="step-nav-btn" id="prevBtn" onclick="moveStep(-1)" disabled>← Trước</button>
+      <div class="progress-dots" id="progressDots"></div>
+      <button class="step-nav-btn primary" id="nextBtn" onclick="moveStep(1)">Tiếp theo →</button>
+    </div>
+  </div>
+</div>
+
+<!-- OGSM SAMPLE -->
+<div class="container ogsm-section">
+  <div class="section-label">OGSM mẫu — Team Sales B2B FMCG</div>
+
+  <div class="ogsm-card">
+    <div class="ogsm-card-header">
+      <h3>OGSM 2025 — Sales Team</h3>
+      <span>Công ty XYZ · TP. Hồ Chí Minh · Năm 2025</span>
+    </div>
+
+    <!-- Objective -->
+    <div class="ogsm-row o-row">
+      <div class="ogsm-cell label-cell" style="background:#f8f6ff;border-left:3px solid #534AB7;">
+        <div class="layer-letter" style="color:#534AB7;">O</div>
+        <div class="layer-name">Objective</div>
+        <div class="layer-q">Chúng ta muốn đi đến đâu?</div>
+      </div>
+      <div class="ogsm-cell objective-text">
+        "Trở thành đối tác phân phối FMCG được các chuỗi bán lẻ hiện đại tin tưởng nhất tại TP.HCM — dẫn đầu ngành về tỉ lệ giữ khách và chất lượng tư vấn."
+      </div>
+    </div>
+
+    <!-- Goals header -->
+    <div class="ogsm-row g-head">
+      <div class="ogsm-cell label-cell" style="background:#f0faf5;border-left:3px solid #0F6E56;">
+        <div class="layer-letter" style="color:#0F6E56;">G</div>
+        <div class="layer-name">Goals</div>
+        <div class="layer-q">Trông như thế nào?</div>
+      </div>
+      <div class="ogsm-cell"><span class="cell-head-text">Chỉ số đo lường</span></div>
+      <div class="ogsm-cell"><span class="cell-head-text">Mục tiêu &amp; deadline</span></div>
+      <div class="ogsm-cell"><span class="cell-head-text">Tiến độ hiện tại</span></div>
+    </div>
+
+    <!-- Goal rows -->
+    <div class="ogsm-row g-row">
+      <div class="ogsm-cell label-cell" style="background:#f0faf5;border-left:3px solid #0F6E56;"></div>
+      <div class="ogsm-cell">Doanh số ký mới (khách hàng B2B)</div>
+      <div class="ogsm-cell"><span class="tag tag-teal">+40% vs 2024</span><br><span style="font-size:11px;color:#8a8680;margin-top:4px;display:block;">Đạt vào tháng 11/2025</span></div>
+      <div class="ogsm-cell">
+        <span class="status-dot status-amber"></span><span style="font-size:12px;color:#8a8680;">Đang ở 55% tiến độ</span>
+        <div class="progress-bar"><div class="progress-fill" style="width:55%;background:#BA7517;"></div></div>
+      </div>
+    </div>
+    <div class="ogsm-row g-row">
+      <div class="ogsm-cell label-cell" style="background:#f0faf5;border-left:3px solid #0F6E56;"></div>
+      <div class="ogsm-cell">Retention rate khách hàng (sau 12 tháng)</div>
+      <div class="ogsm-cell"><span class="tag tag-teal">≥ 85%</span><br><span style="font-size:11px;color:#8a8680;margin-top:4px;display:block;">Đo vào Q4/2025</span></div>
+      <div class="ogsm-cell">
+        <span class="status-dot status-green"></span><span style="font-size:12px;color:#8a8680;">Đang ở 82%</span>
+        <div class="progress-bar"><div class="progress-fill" style="width:82%;background:#1D9E75;"></div></div>
+      </div>
+    </div>
+    <div class="ogsm-row g-row">
+      <div class="ogsm-cell label-cell" style="background:#f0faf5;border-left:3px solid #0F6E56;"></div>
+      <div class="ogsm-cell">NPS (Net Promoter Score) trung bình</div>
+      <div class="ogsm-cell"><span class="tag tag-teal">≥ 50 điểm</span><br><span style="font-size:11px;color:#8a8680;margin-top:4px;display:block;">Khảo sát Q3/2025</span></div>
+      <div class="ogsm-cell">
+        <span class="status-dot status-red"></span><span style="font-size:12px;color:#8a8680;">Đang ở 34 điểm</span>
+        <div class="progress-bar"><div class="progress-fill" style="width:34%;background:#E24B4A;"></div></div>
+      </div>
+    </div>
+
+    <!-- Strategies + Measures header -->
+    <div class="ogsm-row sm-head">
+      <div class="ogsm-cell label-cell" style="background:#fdf5f0;border-left:3px solid #993C1D;">
+        <div class="layer-letter" style="color:#993C1D;">S</div>
+        <div class="layer-name">Strategies</div>
+        <div class="layer-q">Chúng ta sẽ làm gì?</div>
+      </div>
+      <div class="ogsm-cell"><span class="cell-head-text">Chiến lược — lựa chọn định hướng</span></div>
+      <div class="ogsm-cell"><span class="cell-head-text">M — Measures: KPI theo dõi mỗi tuần</span></div>
+    </div>
+
+    <!-- S+M rows -->
+    <div class="ogsm-row sm-row">
+      <div class="ogsm-cell label-cell" style="background:#fdf5f0;border-left:3px solid #993C1D;">
+        <span style="font-size:11px;font-weight:600;color:#993C1D;">S1</span>
+      </div>
+      <div class="ogsm-cell">
+        <div class="strategy-text"><strong style="font-weight:600;">Chuyển từ bán sản phẩm sang bán giải pháp trọn gói</strong> — tư vấn theo ngành và pain point của từng khách thay vì pitch danh mục sản phẩm.</div>
+      </div>
+      <div class="ogsm-cell">
+        <div class="measure-items">
+          <div class="measure-item"><strong>ACV trung bình/deal</strong>Mục tiêu: +25% vs Q1 · Owner: Sales Manager</div>
+          <div class="measure-item"><strong>Tỉ lệ chốt từ demo</strong>Mục tiêu: ≥ 30% · Đo hàng tuần</div>
+        </div>
+      </div>
+    </div>
+    <div class="ogsm-row sm-row">
+      <div class="ogsm-cell label-cell" style="background:#fdf5f0;border-left:3px solid #993C1D;">
+        <span style="font-size:11px;font-weight:600;color:#993C1D;">S2</span>
+      </div>
+      <div class="ogsm-cell">
+        <div class="strategy-text"><strong style="font-weight:600;">Tập trung 80% nguồn lực vào top 20% khách có LTV cao nhất</strong> — phân loại danh sách khách, ưu tiên chăm sóc và upsell nhóm này trước.</div>
+      </div>
+      <div class="ogsm-cell">
+        <div class="measure-items">
+          <div class="measure-item"><strong>% doanh số từ top 20%</strong>Mục tiêu: ≥ 60% tổng revenue · Owner: Key Account</div>
+          <div class="measure-item"><strong>Số lần touchpoint/tháng</strong>Mục tiêu: ≥ 4 lần/khách top · Theo dõi CRM</div>
+        </div>
+      </div>
+    </div>
+    <div class="ogsm-row sm-row">
+      <div class="ogsm-cell label-cell" style="background:#fdf5f0;border-left:3px solid #993C1D;">
+        <span style="font-size:11px;font-weight:600;color:#993C1D;">S3</span>
+      </div>
+      <div class="ogsm-cell">
+        <div class="strategy-text"><strong style="font-weight:600;">Xây chương trình onboarding 90 ngày cho khách mới</strong> — giảm churn trong năm đầu bằng quy trình hỗ trợ có cấu trúc và điểm kiểm tra định kỳ.</div>
+      </div>
+      <div class="ogsm-cell">
+        <div class="measure-items">
+          <div class="measure-item"><strong>Tỉ lệ tái ký sau 90 ngày</strong>Mục tiêu: ≥ 80% · Owner: CS Team</div>
+          <div class="measure-item"><strong>NPS sau onboarding</strong>Mục tiêu: ≥ 45 điểm · Khảo sát tuần 12</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ogsm-footer">
+      <span>Cập nhật lần cuối: <strong>Tháng 4/2025</strong></span>
+      <span>Review hàng tháng · Cascade: Sales team → KA team → CS team</span>
+      <span>Owner: <strong>Sales Director</strong></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  var cur = 0;
+  var total = 6;
+
+  function initDots() {
+    var c = document.getElementById('progressDots');
+    c.innerHTML = '';
+    for (var i = 0; i < total; i++) {
+      var d = document.createElement('div');
+      d.className = 'dot-ind' + (i === cur ? ' active' : '');
+      d.setAttribute('data-i', i);
+      d.onclick = (function(idx){ return function(){ goStep(idx); }; })(i);
+      c.appendChild(d);
+    }
+  }
+
+  function goStep(i) {
+    document.getElementById('sp'+cur).classList.remove('active');
+    document.querySelectorAll('.step-tab')[cur].classList.remove('active');
+    cur = i;
+    document.getElementById('sp'+cur).classList.add('active');
+    document.querySelectorAll('.step-tab')[cur].classList.add('active');
+    document.getElementById('prevBtn').disabled = cur === 0;
+    document.getElementById('nextBtn').disabled = cur === total - 1;
+    document.querySelectorAll('.dot-ind').forEach(function(d, idx) {
+      d.classList.toggle('active', idx === cur);
+    });
+    document.getElementById('nextBtn').textContent = cur === total - 1 ? 'Hoàn thành ✓' : 'Tiếp theo →';
+    document.getElementById('nextBtn').className = 'step-nav-btn' + (cur === total - 1 ? '' : ' primary');
+  }
+
+  function moveStep(d) {
+    if (cur + d >= 0 && cur + d < total) goStep(cur + d);
+  }
+
+  initDots();
+</script>
+</body>
+</html>
